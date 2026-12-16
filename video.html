@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body { margin: 0; padding: 0; overflow: hidden; background: transparent; }
+    video { width: 100%; height: 100vh; object-fit: cover; display: block; }
+  </style>
+</head>
+<body>
+
+  <video id="player" autoplay muted loop playsinline></video>
+
+  <script>
+    // Mengambil parameter "?v=" dari link URL (default ke video1.mp4 jika kosong)
+    const params = new URLSearchParams(window.location.search);
+    const fileVideo = params.get("v") || "video1.mp4";
+    
+    const videoEl = document.getElementById("player");
+    videoEl.src = "assets/" + fileVideo;
+  </script>
+
+</body>
+</html>
