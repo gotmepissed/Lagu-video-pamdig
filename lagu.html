@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background: transparent !important;
+      overflow: hidden;
+    }
+  </style>
+</head>
+<body>
+
+  <audio id="bg-music" autoplay loop>
+    <source src="assets/lagu.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    const music = document.getElementById("bg-music");
+
+    function startMusic() {
+      music.play().then(() => {
+        // Berhasil diputar, hapus pendengar interaksi agar tidak berulang
+        document.removeEventListener("click", startMusic);
+        document.removeEventListener("touchstart", startMusic);
+        document.removeEventListener("scroll", startMusic);
+      }).catch(() => {
+        // Masih diblokir browser, menunggu interaksi pengguna
+      });
+    }
+
+    // 1. Coba putar langsung saat halaman selesai dimuat
+    window.addEventListener("load", startMusic);
+
+    // 2. Cadangan: putar otomatis begitu pengunjung mengklik, menyentuh, atau menggulir layar
+    document.addEventListener("click", startMusic);
+    document.addEventListener("touchstart", startMusic);
+    document.addEventListener("scroll", startMusic);
+  </script>
+
+</body>
+</html>
